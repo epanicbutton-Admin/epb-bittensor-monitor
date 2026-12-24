@@ -1,0 +1,33 @@
+# Same sample as ../config.example.yaml, kept here for the layout in the spec.
+network: finney
+provider: bittensor
+interval_seconds: 60
+state_path: .epb-monitor-state.json
+
+targets:
+  - name: miner-19-42
+    netuid: 19
+    uid: 42
+    role: miner
+    checks: [axon, serving, emissions, deregistration]
+  - name: validator-19-7
+    netuid: 19
+    uid: 7
+    role: validator
+    checks: [weights, emissions]
+
+epanicbutton:
+  url: https://stag.epanicbutton.com
+  path: /public/v1/alerts
+  api_key_env: EPB_API_KEY
+  messages:
+    critical: 102
+    warning: 103
+    info: 104
+
+alerts:
+  consecutive: 3
+  cooldown_minutes:
+    warning: 30
+    critical: 15
+  notify_recovery: true

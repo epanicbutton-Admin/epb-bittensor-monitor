@@ -1,0 +1,4 @@
+# Copy to /etc/epb-bittensor-monitor/environment
+EPB_API_KEY=
+# EPB_API_URL=https://stag.epanicbutton.com
+# BT_NETWORK=finney

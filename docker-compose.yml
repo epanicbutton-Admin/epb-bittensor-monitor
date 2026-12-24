@@ -1,0 +1,27 @@
+services:
+  epb-monitor:
+    build: .
+    image: epb-bittensor-monitor:local
+    container_name: epb-monitor
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EPB_API_KEY: ${EPB_API_KEY:-}
+      EPB_API_URL: ${EPB_API_URL:-https://stag.epanicbutton.com}
+      BT_NETWORK: ${BT_NETWORK:-finney}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - monitor-state:/app/state
+    command: ["run", "--config", "/app/config.yaml"]
+    restart: unless-stopped
+
+  epb-monitor-demo:
+    profiles: ["demo"]
+    build: .
+    image: epb-bittensor-monitor:local
+    command: ["run", "--demo", "--dry-run", "--cycles", "10"]
+    restart: "no"
+
+volumes:
+  monitor-state:
