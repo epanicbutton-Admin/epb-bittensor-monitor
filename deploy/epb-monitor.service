@@ -1,0 +1,19 @@
+[Unit]
+Description=ePanicButton Bittensor health monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=epb-monitor
+Group=epb-monitor
+WorkingDirectory=/opt/epb-bittensor-monitor
+EnvironmentFile=-/etc/epb-bittensor-monitor/environment
+ExecStart=/opt/epb-bittensor-monitor/.venv/bin/epb-bt-monitor run --config /etc/epb-bittensor-monitor/config.yaml
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

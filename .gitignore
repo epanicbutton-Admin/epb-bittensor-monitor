@@ -1,0 +1,41 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Local config and secrets
+.env
+config.yaml
+*.pem
+*.key
+
+# Runtime state
+.epb-monitor-state.json
+.epb-monitor-demo-state.json
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

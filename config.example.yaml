@@ -1,0 +1,71 @@
+# epb-bittensor-monitor sample configuration
+# Copy to config.yaml, then edit targets and Message IDs.
+
+network: finney            # finney | test | local
+provider: bittensor        # bittensor | mock  (--demo forces mock)
+interval_seconds: 60
+state_path: .epb-monitor-state.json
+
+targets:
+  - name: miner-19-42
+    netuid: 19
+    uid: 42
+    # hotkey: 5Fabc...     # use uid or hotkey
+    role: miner
+    checks: [axon, serving, emissions, deregistration]
+  - name: validator-19-7
+    netuid: 19
+    uid: 7
+    role: validator
+    checks: [weights, emissions]
+
+# Optional host-level checks (not tied to a neuron)
+http_checks: []
+  # - name: miner-metrics
+  #   url: http://127.0.0.1:9100/health
+  #   timeout_seconds: 5
+process_checks: []
+  # - name: miner-process
+  #   pattern: python.*miner
+  #   pid_file: /var/run/miner.pid
+
+# Optional local node lag check
+# local_node:
+#   network: local
+#   max_lag_blocks: 10
+
+epanicbutton:
+  url: https://stag.epanicbutton.com
+  path: /public/v1/alerts
+  api_key_env: EPB_API_KEY
+  timeout_seconds: 30
+  max_retries: 3
+  messages:
+    critical: 102     # e.g. "Node down"
+    warning: 103      # e.g. "Performance drop"
+    info: 104         # e.g. "Recovered"
+
+alerts:
+  consecutive: 3
+  cooldown_minutes:
+    warning: 30
+    critical: 15
+    info: 5
+  notify_recovery: true
+  rate_limit_per_minute: 10
+  chain_failure_consecutive: 3
+
+thresholds:
+  axon_timeout_seconds: 5
+  weights_warning_blocks: null     # default: half of the subnet activity window
+  weights_critical_blocks: null    # default: full activity window
+  activity_window_blocks: 5000     # used when the chain does not report a window
+  emission_drop_percent: 30
+  emission_history: 5
+  deregistration_bottom_n: 5
+  rank_drop_percent: 30
+  missed_blocks: 10
+
+# Optional comparison sink (off by default). ePanicButton is the primary channel.
+# webhook:
+#   url: https://discord.com/api/webhooks/...
